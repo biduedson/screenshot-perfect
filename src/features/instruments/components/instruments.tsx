@@ -37,7 +37,7 @@ import {
   EmptyState,
   Field,
   downloadCSV,
-} from "./primitives";
+} from "@/components/shared/primitives";
 const initial = {
   tag: "",
   description: "",

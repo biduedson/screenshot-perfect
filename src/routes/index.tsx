@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Dashboard } from "@/components/workspace/dashboard";
+import { Dashboard } from "@/features/dashboard/components/dashboard";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/")({
   head: () =>

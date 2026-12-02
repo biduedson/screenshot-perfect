@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Certificates } from "@/components/workspace/certificates";
+import { Certificates } from "@/features/certificates/components/certificates";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/certificados")({
   validateSearch: (input: Record<string, unknown>): { id?: string } =>

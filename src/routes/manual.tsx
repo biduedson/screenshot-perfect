@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Manual } from "@/components/workspace/manual";
+import { Manual } from "@/features/manual/components/manual";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/manual")({
   head: () =>

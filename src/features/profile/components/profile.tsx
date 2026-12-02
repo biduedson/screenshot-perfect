@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useWorkspace } from "@/features/calibration/context";
 import { saveProfile } from "@/features/calibration/workspace.functions";
-import { PageHeading, Field, EmptyState } from "./primitives";
+import { PageHeading, Field, EmptyState } from "@/components/shared/primitives";
 export function ProfilePage() {
   const { user, profile, refresh } = useWorkspace();
   const [form, setForm] = useState({

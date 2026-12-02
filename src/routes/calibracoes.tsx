@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Calibrations } from "@/components/workspace/calibrations";
+import { Calibrations } from "@/features/calibration/components/calibrations";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/calibracoes")({
   validateSearch: (input: Record<string, unknown>): { tag?: string } =>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instruments } from "@/components/workspace/instruments";
+import { Instruments } from "@/features/instruments/components/instruments";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/planejamento")({
   head: () =>

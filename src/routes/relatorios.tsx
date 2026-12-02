@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reports } from "@/components/workspace/reports";
+import { Reports } from "@/features/reports/components/reports";
 import { pageHead } from "@/lib/page-metadata";
 export const Route = createFileRoute("/relatorios")({
   head: () =>

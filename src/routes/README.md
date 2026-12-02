@@ -19,3 +19,9 @@ is `src/routes/__root.tsx`.
 | `__root.tsx`             | app shell — wraps every page; preserve `<Outlet />`     |
 
 `routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+
+Page implementations live in their respective `src/features/<feature>/components/`
+folders. Keep route files focused on URL configuration and selecting the page
+component. Shared application layout belongs in `src/components/layout/`, reusable
+cross-feature components in `src/components/shared/`, and generic UI primitives
+in `src/components/ui/`.

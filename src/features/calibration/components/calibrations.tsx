@@ -21,7 +21,7 @@ import {
   type Point,
 } from "@/features/calibration/model";
 import { saveCalibration } from "@/features/calibration/workspace.functions";
-import { PageHeading, Field, EmptyState, downloadCSV } from "./primitives";
+import { PageHeading, Field, EmptyState, downloadCSV } from "@/components/shared/primitives";
 export function Calibrations() {
   const { instruments, calibrations, profile, demo, today, refresh } = useWorkspace();
   const search = useSearch({ strict: false }) as { tag?: string };

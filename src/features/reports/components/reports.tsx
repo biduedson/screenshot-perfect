@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useWorkspace } from "@/features/calibration/context";
 import { getStatus, dateLabel } from "@/features/calibration/model";
-import { PageHeading, downloadCSV } from "./primitives";
+import { PageHeading, downloadCSV } from "@/components/shared/primitives";
 export function Reports() {
   const { instruments, calibrations, today } = useWorkspace();
   const reports = [

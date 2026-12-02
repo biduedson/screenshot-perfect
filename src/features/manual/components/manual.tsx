@@ -1,6 +1,6 @@
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeading } from "./primitives";
+import { PageHeading } from "@/components/shared/primitives";
 export function Manual() {
   return (
     <>

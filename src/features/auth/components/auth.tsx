@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useWorkspace } from "@/features/calibration/context";
-import { Field } from "./primitives";
+import { Field } from "@/components/shared/primitives";
 function GoogleMark() {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">

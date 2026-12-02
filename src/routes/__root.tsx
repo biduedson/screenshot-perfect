@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { WorkspaceProvider } from "@/features/calibration/context";
-import { WorkspaceShell } from "@/components/workspace/shell";
+import { WorkspaceShell } from "@/components/layout/workspace-shell";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {

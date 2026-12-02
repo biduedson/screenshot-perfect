@@ -14,8 +14,8 @@ import { Printer, FileCheck2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWorkspace } from "@/features/calibration/context";
 import { dateLabel, evaluatePoint, addMonths } from "@/features/calibration/model";
-import { PageHeading, EmptyState } from "./primitives";
-import { BrandMark } from "./shell";
+import { PageHeading, EmptyState } from "@/components/shared/primitives";
+import { BrandMark } from "@/components/layout/brand-mark";
 export function Certificates() {
   const { calibrations, demo } = useWorkspace();
   const search = useSearch({ strict: false }) as { id?: string };

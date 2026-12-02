@@ -27,7 +27,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useWorkspace } from "@/features/calibration/context";
 import { getStatus, dateLabel } from "@/features/calibration/model";
-import { PageHeading, StatusBadge, VariableLabel, downloadCSV } from "./primitives";
+import {
+  PageHeading,
+  StatusBadge,
+  VariableLabel,
+  downloadCSV,
+} from "@/components/shared/primitives";
 export function Dashboard() {
   const { instruments, calibrations, today } = useWorkspace();
   const counts = {
