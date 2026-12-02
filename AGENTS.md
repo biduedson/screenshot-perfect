@@ -35,8 +35,3 @@ use the editor.
 - Calibration records must contain independent measurement-range and tolerance snapshots; changing instrument master data must not rewrite historical decisions.
 - Public module routes show a clearly labeled, read-only demonstration when signed out; authenticated mutations and workspace queries always use auth-validated server functions with owner-scoped RLS.
 - The database recalculates calibration decisions and updates instrument dates atomically in an insert trigger; saved calibration records are immutable to ordinary users.
-
-## Self-hosting
-
-- Production also runs on a Hostinger VPS via Docker: the image builds with `NITRO_PRESET=node-server` and the default `npm run build` stays the Lovable/Cloudflare target, so keep vite.config.ts free of a hard-coded preset.
-- CI/CD lives in `.github/workflows/deploy.yml` (test → GHCR image → SSH `docker compose` deploy, Caddy for HTTPS); deploy docs in DEPLOY.md, so keep both in sync when the pipeline changes.
