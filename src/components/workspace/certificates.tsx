@@ -194,6 +194,7 @@ export function Certificates() {
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <Line
+                  isAnimationActive={false}
                   type="linear"
                   dataKey="ascending"
                   name="Ascendente"
@@ -202,6 +203,7 @@ export function Certificates() {
                   dot={{ r: 3 }}
                 />
                 <Line
+                  isAnimationActive={false}
                   type="linear"
                   dataKey="descending"
                   name="Descendente"

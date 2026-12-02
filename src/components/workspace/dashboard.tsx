@@ -152,7 +152,17 @@ export function Dashboard() {
             </div>
             <div className="stat-value">{String(s.value).padStart(2, "0")}</div>
             <div className="stat-foot">
-              <span className={s.tone ? `text-${s.tone}` : ""}>
+              <span
+                className={
+                  s.tone === "success"
+                    ? "text-success"
+                    : s.tone === "warning"
+                      ? "text-warning"
+                      : s.tone === "danger"
+                        ? "text-danger"
+                        : ""
+                }
+              >
                 {s.tone === "success" ? <ArrowUpRight /> : <s.icon />}
               </span>
               {s.foot}
@@ -201,6 +211,7 @@ export function Dashboard() {
                 />
                 <Tooltip cursor={{ fill: "var(--muted)" }} />
                 <Bar
+                  isAnimationActive={false}
                   dataKey="total"
                   name="Realizadas"
                   fill="var(--primary)"
@@ -208,6 +219,7 @@ export function Dashboard() {
                   maxBarSize={22}
                 />
                 <Bar
+                  isAnimationActive={false}
                   dataKey="approved"
                   name="Aprovadas"
                   fill="var(--success)"
@@ -248,6 +260,7 @@ export function Dashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
+                  isAnimationActive={false}
                   data={
                     instruments.length
                       ? donut

@@ -132,7 +132,7 @@
 .brand-mark {
   width: 35px;
   height: 35px;
-  color: var(--sidebar-foreground);
+  color: currentColor;
   flex: none;
 }
 .brand-name {
