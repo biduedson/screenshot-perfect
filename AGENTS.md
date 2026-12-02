@@ -33,3 +33,5 @@ use the editor.
 
 - Deliver the requested instrument-management experience as a TanStack Start application; the user's clarification supersedes the uploaded brief's Excel packaging requirement.
 - Calibration records must contain independent measurement-range and tolerance snapshots; changing instrument master data must not rewrite historical decisions.
+- Public module routes show a clearly labeled, read-only demonstration when signed out; authenticated mutations and workspace queries always use auth-validated server functions with owner-scoped RLS.
+- The database recalculates calibration decisions and updates instrument dates atomically in an insert trigger; saved calibration records are immutable to ordinary users.

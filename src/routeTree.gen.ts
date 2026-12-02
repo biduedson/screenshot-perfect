@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CalibracoesRouteImport } from './routes/calibracoes'
+import { Route as CertificadosRouteImport } from './routes/certificados'
+import { Route as InstrumentosRouteImport } from './routes/instrumentos'
+import { Route as ManualRouteImport } from './routes/manual'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PlanejamentoRouteImport } from './routes/planejamento'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalibracoesRoute = CalibracoesRouteImport.update({
+  id: '/calibracoes',
+  path: '/calibracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificadosRoute = CertificadosRouteImport.update({
+  id: '/certificados',
+  path: '/certificados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrumentosRoute = InstrumentosRouteImport.update({
+  id: '/instrumentos',
+  path: '/instrumentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManualRoute = ManualRouteImport.update({
+  id: '/manual',
+  path: '/manual',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanejamentoRoute = PlanejamentoRouteImport.update({
+  id: '/planejamento',
+  path: '/planejamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/calibracoes': typeof CalibracoesRoute
+  '/certificados': typeof CertificadosRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/manual': typeof ManualRoute
+  '/perfil': typeof PerfilRoute
+  '/planejamento': typeof PlanejamentoRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/calibracoes': typeof CalibracoesRoute
+  '/certificados': typeof CertificadosRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/manual': typeof ManualRoute
+  '/perfil': typeof PerfilRoute
+  '/planejamento': typeof PlanejamentoRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/calibracoes': typeof CalibracoesRoute
+  '/certificados': typeof CertificadosRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/manual': typeof ManualRoute
+  '/perfil': typeof PerfilRoute
+  '/planejamento': typeof PlanejamentoRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/calibracoes'
+    | '/certificados'
+    | '/instrumentos'
+    | '/manual'
+    | '/perfil'
+    | '/planejamento'
+    | '/relatorios'
+    | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/calibracoes'
+    | '/certificados'
+    | '/instrumentos'
+    | '/manual'
+    | '/perfil'
+    | '/planejamento'
+    | '/relatorios'
+    | '/reset-password'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/calibracoes'
+    | '/certificados'
+    | '/instrumentos'
+    | '/manual'
+    | '/perfil'
+    | '/planejamento'
+    | '/relatorios'
+    | '/reset-password'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  CalibracoesRoute: typeof CalibracoesRoute
+  CertificadosRoute: typeof CertificadosRoute
+  InstrumentosRoute: typeof InstrumentosRoute
+  ManualRoute: typeof ManualRoute
+  PerfilRoute: typeof PerfilRoute
+  PlanejamentoRoute: typeof PlanejamentoRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calibracoes': {
+      id: '/calibracoes'
+      path: '/calibracoes'
+      fullPath: '/calibracoes'
+      preLoaderRoute: typeof CalibracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificados': {
+      id: '/certificados'
+      path: '/certificados'
+      fullPath: '/certificados'
+      preLoaderRoute: typeof CertificadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrumentos': {
+      id: '/instrumentos'
+      path: '/instrumentos'
+      fullPath: '/instrumentos'
+      preLoaderRoute: typeof InstrumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manual': {
+      id: '/manual'
+      path: '/manual'
+      fullPath: '/manual'
+      preLoaderRoute: typeof ManualRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planejamento': {
+      id: '/planejamento'
+      path: '/planejamento'
+      fullPath: '/planejamento'
+      preLoaderRoute: typeof PlanejamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  CalibracoesRoute: CalibracoesRoute,
+  CertificadosRoute: CertificadosRoute,
+  InstrumentosRoute: InstrumentosRoute,
+  ManualRoute: ManualRoute,
+  PerfilRoute: PerfilRoute,
+  PlanejamentoRoute: PlanejamentoRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

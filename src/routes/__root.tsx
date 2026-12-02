@@ -85,16 +85,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "INSTRUMETRIA PRO 4.0" },
-      { name: "description", content: "Gestão profissional de instrumentos e calibração industrial." },
+      {
+        name: "description",
+        content: "Gestão profissional de instrumentos e calibração industrial.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "INSTRUMETRIA PRO 4.0" },
-      { property: "og:description", content: "Tecnologia, Precisão e Gestão de calibração industrial." },
+      {
+        property: "og:description",
+        content: "Tecnologia, Precisão e Gestão de calibração industrial.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -128,7 +137,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <WorkspaceProvider>
-        <WorkspaceShell><Outlet /></WorkspaceShell>
+        <WorkspaceShell>
+          <Outlet />
+        </WorkspaceShell>
         <Toaster position="bottom-right" />
       </WorkspaceProvider>
     </QueryClientProvider>
