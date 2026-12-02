@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Calibration application
+
+- Deliver the requested instrument-management experience as a TanStack Start application; the user's clarification supersedes the uploaded brief's Excel packaging requirement.
+- Calibration records must contain independent measurement-range and tolerance snapshots; changing instrument master data must not rewrite historical decisions.
