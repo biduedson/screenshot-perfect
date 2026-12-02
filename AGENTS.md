@@ -35,3 +35,23 @@ use the editor.
 - Calibration records must contain independent measurement-range and tolerance snapshots; changing instrument master data must not rewrite historical decisions.
 - Public module routes show a clearly labeled, read-only demonstration when signed out; authenticated mutations and workspace queries always use auth-validated server functions with owner-scoped RLS.
 - The database recalculates calibration decisions and updates instrument dates atomically in an insert trigger; saved calibration records are immutable to ordinary users.
+
+## Commit messages
+
+- Follow the Conventional Commits format: `<type>(<scope>): <description>`. The scope is optional; use a short, relevant area such as `calibracao`, `instrumentos`, or `auth`.
+- Use a lowercase type that describes the change: `feat` for functionality, `fix` for bug fixes, `refactor` for code restructuring without behavior changes, `docs` for documentation, `test` for tests, `style` for formatting, `perf` for performance, and `chore` for maintenance.
+- Write the description in Portuguese, beginning with a direct imperative verb that says what the commit does. Keep it concise, start it in lowercase, and do not end it with a period.
+- Prefer imperative verbs such as `adicione`, `corrija`, `reorganize`, `documente`, and `remova`. Avoid past-tense descriptions (`adicionou`, `corrigiu`), gerunds (`adicionando`, `corrigindo`), and vague messages such as `alterações` or `ajustes`.
+- For changes that need explanation, add a commit body describing the reason and relevant behavior. Do not include unrelated changes in the same commit.
+- Never rewrite published history: do not force-push or amend, rebase, or squash commits that have already been pushed.
+
+Examples:
+
+```text
+feat(calibracao): adicione validação da incerteza
+fix(instrumentos): corrija cálculo do vencimento
+refactor(components): reorganize componentes por funcionalidade
+docs: documente a estrutura das pastas
+test(calibracao): cubra decisão por tolerância
+chore: atualize dependências de desenvolvimento
+```
