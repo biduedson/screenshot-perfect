@@ -15,6 +15,7 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+.env
 ANALISE-TECNICA-PROJETO.local.md
 
 # Wrangler / Cloudflare
