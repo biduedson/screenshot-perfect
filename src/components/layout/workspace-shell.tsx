@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -18,6 +18,8 @@ import {
   LogOut,
   Activity,
   ArrowUpRight,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -36,8 +38,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const { user, profile, demo, loading, error, instruments } = useWorkspace();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [isDark, setIsDark] = useState(false);
   const navigate = useNavigate();
   const qc = useQueryClient();
+  useEffect(() => {
+    const dark = window.localStorage.getItem("theme") === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    setIsDark(dark);
+  }, []);
   const current =
     navigation.find((n) => n.to === pathname)?.label ??
     (pathname === "/perfil"
@@ -59,6 +67,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     qc.clear();
     await supabase.auth.signOut();
     await navigate({ to: "/", replace: true });
+  }
+  function toggleTheme() {
+    const nextIsDark = !isDark;
+    document.documentElement.classList.toggle("dark", nextIsDark);
+    window.localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+    setIsDark(nextIsDark);
   }
   return (
     <div className="workspace">
@@ -151,6 +165,16 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 onChange={(e) => setSearch(e.target.value)}
               />
             </form>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Mudar para tema ${isDark ? "claro" : "escuro"}`}
+              title={`Mudar para tema ${isDark ? "claro" : "escuro"}`}
+              aria-pressed={isDark}
+              onClick={toggleTheme}
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </Button>
             <Button
               variant="ghost"
               size="icon"
