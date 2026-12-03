@@ -35,6 +35,8 @@ use the editor.
 - Calibration records must contain independent measurement-range and tolerance snapshots; changing instrument master data must not rewrite historical decisions.
 - Public module routes show a clearly labeled, read-only demonstration when signed out; authenticated mutations and workspace queries always use auth-validated server functions with owner-scoped RLS.
 - The database recalculates calibration decisions and updates instrument dates atomically in an insert trigger; saved calibration records are immutable to ordinary users.
+- Build Excel/PDF exports from shared browser-safe report sections and dynamically import ExcelJS/jsPDF in user actions; this keeps authorized snapshots consistent across formats without adding server access.
+- Prepare export blobs before a separate download click and use semantic export colors from global CSS; this preserves mobile user activation and consistent printable branding.
 
 ## Commit messages
 

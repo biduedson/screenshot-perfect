@@ -16,6 +16,8 @@ import { useWorkspace } from "@/features/calibration/context";
 import { dateLabel, evaluatePoint, addMonths } from "@/features/calibration/model";
 import { PageHeading, EmptyState } from "@/components/shared/primitives";
 import { BrandMark } from "@/components/layout/brand-mark";
+import { ExportButton } from "@/components/shared/export-button";
+import { calibrationReport } from "@/features/exports/reports";
 export function Certificates() {
   const { calibrations, demo } = useWorkspace();
   const search = useSearch({ strict: false }) as { id?: string };
@@ -46,6 +48,9 @@ export function Certificates() {
         title="Certificados de calibração"
         subtitle="Documentação técnica, rastreabilidade e resultados consolidados."
       >
+        {c && (
+          <ExportButton label="Exportar dados" report={{ ...calibrationReport([c]), title: `Relatório do certificado ${c.certificate_number}`, filename: `certificado-${c.certificate_number.replace(/[^a-zA-Z0-9_-]/g, "-")}` }} />
+        )}
         {c && (
           <Button onClick={() => window.print()}>
             <Printer />

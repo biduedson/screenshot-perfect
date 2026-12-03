@@ -68,6 +68,14 @@
   --chart-grid: oklch(0.94 0.005 250);
   --google-border: oklch(0.565 0.004 100);
   --google-text: oklch(0.24 0 0);
+  --export-ink: #20354b;
+  --export-primary: #2468ad;
+  --export-paper: #ffffff;
+  --export-muted: #f1f5f8;
+  --export-line: #d8e1e9;
+  --export-success: #18734b;
+  --export-danger: #b73535;
+  --export-warning: #906018;
 }
 @layer base {
   * {

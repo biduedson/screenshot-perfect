@@ -18,7 +18,6 @@ import {
   Clock3,
   TriangleAlert,
   Plus,
-  Download,
   CalendarDays,
   ArrowUpRight,
   ArrowRight,
@@ -31,8 +30,9 @@ import {
   PageHeading,
   StatusBadge,
   VariableLabel,
-  downloadCSV,
 } from "@/components/shared/primitives";
+import { ExportButton } from "@/components/shared/export-button";
+import { dashboardReport } from "@/features/exports/reports";
 export function Dashboard() {
   const { instruments, calibrations, today } = useWorkspace();
   const counts = {
@@ -89,27 +89,7 @@ export function Dashboard() {
             timeZone: "UTC",
           }).format(new Date(today + "T12:00:00Z"))}
         </span>
-        <Button
-          variant="outline"
-          size="icon"
-          title="Exportar resumo"
-          aria-label="Exportar resumo"
-          onClick={() =>
-            downloadCSV(
-              "resumo-calibracao.csv",
-              ["Indicador", "Quantidade"],
-              [
-                ["Total de instrumentos", instruments.length],
-                ["Em dia", counts.good],
-                ["A vencer", counts.soon],
-                ["Vencidos e reprovados", counts.overdue],
-                ["Sem registro", counts.empty],
-              ],
-            )
-          }
-        >
-          <Download />
-        </Button>
+        <ExportButton compact label="Exportar resumo" report={dashboardReport(instruments, calibrations, today)} />
         <Button asChild>
           <Link to="/calibracoes">
             <Plus />

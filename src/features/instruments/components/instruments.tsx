@@ -4,7 +4,6 @@ import { useServerFn } from "@tanstack/react-start";
 import {
   Plus,
   Search,
-  Download,
   SlidersHorizontal,
   MoreHorizontal,
   Pencil,
@@ -36,8 +35,9 @@ import {
   StatusBadge,
   EmptyState,
   Field,
-  downloadCSV,
 } from "@/components/shared/primitives";
+import { ExportButton } from "@/components/shared/export-button";
+import { inventoryReport } from "@/features/exports/reports";
 const initial = {
   tag: "",
   description: "",
@@ -112,37 +112,6 @@ export function Instruments({ planning = false }: { planning?: boolean }) {
       setBusy(false);
     }
   }
-  function exportData() {
-    downloadCSV(
-      planning ? "planejamento.csv" : "instrumentos.csv",
-      [
-        "TAG",
-        "Descrição",
-        "Área",
-        "Variável",
-        "Faixa inicial",
-        "Faixa final",
-        "Unidade",
-        "Tolerância % span",
-        "Última calibração",
-        "Próxima calibração",
-        "Situação",
-      ],
-      filtered.map((i) => [
-        i.tag,
-        i.description,
-        i.area,
-        i.variable,
-        i.range_min,
-        i.range_max,
-        i.unit,
-        i.tolerance,
-        i.last_calibration,
-        i.next_calibration,
-        getStatus(i, today),
-      ]),
-    );
-  }
   return (
     <>
       <PageHeading
@@ -153,10 +122,7 @@ export function Instruments({ planning = false }: { planning?: boolean }) {
             : "Seu inventário técnico, organizado em um só lugar."
         }
       >
-        <Button variant="outline" onClick={exportData}>
-          <Download />
-          Exportar
-        </Button>
+        <ExportButton report={inventoryReport(filtered, today, planning, [q ? `Busca: ${q}` : "", variable, status, area].filter(Boolean).join(" · "))} />
         <Button onClick={() => edit()}>
           <Plus />
           Novo instrumento

@@ -7,7 +7,6 @@ import {
   ArrowRight,
   FileCheck2,
   SlidersHorizontal,
-  Download,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -21,7 +20,9 @@ import {
   type Point,
 } from "@/features/calibration/model";
 import { saveCalibration } from "@/features/calibration/workspace.functions";
-import { PageHeading, Field, EmptyState, downloadCSV } from "@/components/shared/primitives";
+import { PageHeading, Field, EmptyState } from "@/components/shared/primitives";
+import { ExportButton } from "@/components/shared/export-button";
+import { calibrationReport } from "@/features/exports/reports";
 export function Calibrations() {
   const { instruments, calibrations, profile, demo, today, refresh } = useWorkspace();
   const search = useSearch({ strict: false }) as { tag?: string };
@@ -135,25 +136,7 @@ export function Calibrations() {
         title="Calibrações"
         subtitle="Resultados rastreáveis, do primeiro ponto à decisão final."
       >
-        <Button
-          variant="outline"
-          onClick={() =>
-            downloadCSV(
-              "calibracoes.csv",
-              ["Certificado", "TAG", "Data", "Executante", "Resultado"],
-              calibrations.map((c) => [
-                c.certificate_number,
-                c.snapshot.tag,
-                c.execution_date,
-                c.technician,
-                c.result,
-              ]),
-            )
-          }
-        >
-          <Download />
-          Exportar histórico
-        </Button>
+        <ExportButton label="Exportar histórico" report={calibrationReport(calibrations)} />
       </PageHeading>
       <div className="form-panel">
         <div className="section-head">
