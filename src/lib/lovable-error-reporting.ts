@@ -39,9 +39,9 @@ export function reportLovableError(error: unknown, context: Record<string, unkno
       severity: "error",
     },
   );
-  // Prod React does not rethrow boundary-caught errors to window.onerror, so the
-  // editor's telemetry never sees them. Forward to lovable.js's reporting hook,
-  // which is present only inside the editor preview.
+  // Em produção, o React não propaga novamente para window.onerror os erros tratados pelo
+  // Error Boundary; por isso, a telemetria do editor não os recebe. Encaminha-os ao mecanismo
+  // de registro do lovable.js, disponível somente na prévia do editor.
   const stack = error instanceof Error ? error.stack : undefined;
   window.__lovableReportRuntimeError?.({
     message: describeThrown(error),
@@ -52,8 +52,8 @@ export function reportLovableError(error: unknown, context: Record<string, unkno
 
 const MAX_SERIALIZED_LENGTH = 2000;
 
-// Loaders and server fns throw raw Responses and plain objects (a Supabase
-// `{ message, code, details }`), which String() reduces to "[object ...]".
+// Loaders e funções do servidor podem lançar objetos Response ou objetos simples, como o erro
+// do Supabase { message, code, details }. String() os reduziria a "[object ...]", sem detalhes.
 function describeThrown(error: unknown): string {
   if (error instanceof Response) {
     return `Response ${error.status}${error.url ? ` at ${error.url}` : ""}`;

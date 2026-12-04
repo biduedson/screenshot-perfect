@@ -3,14 +3,15 @@ import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
+  // Cria um cliente por requisição: um QueryClient no escopo do módulo poderia compartilhar
+  // dados em cache entre requisições de renderização no servidor (SSR).
   const queryClient = new QueryClient();
 
   const router = createRouter({
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
+    // O Query gerencia a validade dos dados; configure o cache no QueryClient, não no roteador.
     defaultPreloadStaleTime: 0,
   });
 

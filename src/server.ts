@@ -18,8 +18,8 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-// h3 swallows in-handler throws into a normal 500 Response with body
-// {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
+// O h3 converte exceções lançadas durante o processamento em uma resposta HTTP 500 normal,
+// com o corpo {"unhandled":true,"message":"HTTPError"}. Por isso, um try/catch isolado não as captura.
 async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
   if (response.status < 500) return response;
   const contentType = response.headers.get("content-type") ?? "";
@@ -44,9 +44,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
-// CompressionStream) or set content-encoding here or in a server route: the body gets encoded
-// twice and renders garbled.
+// A hospedagem comprime todas as respostas na borda da rede. Não comprima o corpo aqui nem em
+// uma rota do servidor (gzip, brotli ou CompressionStream), nem defina content-encoding:
+// a resposta seria comprimida duas vezes e chegaria corrompida ao navegador.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
