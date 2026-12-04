@@ -12,7 +12,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   tanstackStart: {
     // Direciona a entrada do servidor do TanStack Start para src/server.ts, que trata erros de SSR.
-    // O Nitro/Vite usa essa entrada para gerar o servidor da aplica??o.
+    // O Nitro/Vite usa essa entrada para gerar o servidor da aplicação.
     server: { entry: "server" },
   },
 });
