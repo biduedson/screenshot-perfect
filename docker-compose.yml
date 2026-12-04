@@ -1,0 +1,193 @@
+﻿version: "3.8"
+
+services:
+  # ===================================================
+  # 1. BANCO DE DADOS (PostgreSQL com extensões)
+  # ===================================================
+  db:
+    image: supabase/postgres:15.6.1.143
+    container_name: instrumetria_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 2. AUTENTICAÇÃO (GoTrue / Auth)
+  # ===================================================
+  auth:
+    image: supabase/gotrue:v2.158.1
+    container_name: instrumetria_auth
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: http://127.0.0.1:8000/auth/v1
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres?sslmode=disable
+      GOTRUE_SITE_URL: http://127.0.0.1
+      GOTRUE_URI_ALLOW_LIST: http://127.0.0.1/**,http://localhost:8080/**
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_EXTERNAL_GOOGLE_ENABLED: ${GOOGLE_AUTH_ENABLED:-false}
+      GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOTRUE_EXTERNAL_GOOGLE_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: http://127.0.0.1:8000/auth/v1/callback
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 3. CAMADA DE API REST (PostgREST)
+  # ===================================================
+  rest:
+    image: postgrest/postgrest:v12.0.2
+    container_name: instrumetria_rest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres?sslmode=disable
+      PGRST_DB_SCHEMAS: public,storage
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 4. METADADOS PARA O STUDIO (Postgres-Meta)
+  # ===================================================
+  meta:
+    image: supabase/postgres-meta:v0.84.2
+    container_name: instrumetria_meta
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PG_META_PORT: 8080
+      PG_META_DB_HOST: db
+      PG_META_DB_PORT: 5432
+      PG_META_DB_NAME: postgres
+      PG_META_DB_USER: postgres
+      PG_META_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PG_META_DB_SSL_MODE: disable
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 5. API GATEWAY (Kong)
+  # ===================================================
+  kong:
+    image: kong:2.8.1
+    container_name: instrumetria_kong
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth
+      - rest
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /var/lib/kong/kong.yml
+      KONG_DNS_RESOLVER: 127.0.0.11
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: cors
+    volumes:
+      - ./kong.yml:/var/lib/kong/kong.yml:ro
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 6. PAINEL ADMINISTRATIVO (Studio)
+  # ===================================================
+  studio:
+    image: supabase/studio:latest
+    container_name: instrumetria_studio
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    depends_on:
+      - db
+      - meta
+    environment:
+      STUDIO_PG_META_URL: http://meta:8080
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DEFAULT_ORGANIZATION_NAME: "Instrumetria"
+      DEFAULT_PROJECT_NAME: "Instrumetria Pro"
+      SUPABASE_URL: http://kong:8000
+      SUPABASE_PUBLIC_URL: http://127.0.0.1:8000
+      SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 7. APLICAÇÃO WEB (TanStack Start / React)
+  # ===================================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${ANON_KEY}
+        VITE_SUPABASE_PROJECT_ID: local
+    container_name: instrumetria_app
+    restart: unless-stopped
+    depends_on:
+      - kong
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      SUPABASE_URL: http://kong:8000
+      SUPABASE_PUBLISHABLE_KEY: ${ANON_KEY}
+      SUPABASE_PROJECT_ID: local
+    networks:
+      - internal_net
+
+  # ===================================================
+  # 8. PROXY REVERSO COM SSL (Caddy)
+  # ===================================================
+  caddy:
+    image: caddy:2.7-alpine
+    container_name: instrumetria_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+      - kong
+      - studio
+    networks:
+      - internal_net
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal_net:
+    driver: bridge

@@ -1,0 +1,57 @@
+# ==============================================================================
+# INSTRUMETRIA PRO 4.0 - .dockerignore
+# ==============================================================================
+
+# Dependências locais (o Docker deve instalar suas próprias dependências no container)
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun.lock
+package-lock.json.bak
+
+# Builds e artefatos gerados
+.output
+.nitro
+dist
+build
+.vinxi
+.cache
+.tanstack
+
+# Ambientes e segredos (NUNCA levar para o build da imagem)
+.env
+.env.*
+!.env.example
+
+# Controle de versão e metadados de Git
+.git
+.gitignore
+.github
+.jj
+
+# Ferramentas de desenvolvimento e testes
+test-results
+coverage
+playwright-report
+blob-report
+/tmp
+/mnt
+
+# Configurações de IDE e editores (Rider, VS Code, etc.)
+.idea
+.vscode
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Documentação, memórias internas e backups
+*.md
+.lovable
+init.sql
+docker-compose*.yml

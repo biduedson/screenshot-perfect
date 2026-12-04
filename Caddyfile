@@ -1,0 +1,11 @@
+:80 {
+    reverse_proxy app:3000
+}
+
+:8000 {
+    reverse_proxy kong:8000
+}
+
+:3001 {
+    reverse_proxy studio:3000
+}
