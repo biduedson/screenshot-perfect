@@ -32,19 +32,42 @@ export function Reports() {
       title: "Calibrações vencidas",
       text: "Instrumentos com vencimento anterior à data atual.",
       icon: TriangleAlert,
-      report: { ...inventoryReport(instruments.filter((i) => i.next_calibration && i.next_calibration < today), today), title: "Calibrações vencidas", filename: "calibracoes-vencidas", filters: "Vencimento anterior à data de referência" },
+      report: {
+        ...inventoryReport(
+          instruments.filter((i) => i.next_calibration && i.next_calibration < today),
+          today,
+        ),
+        title: "Calibrações vencidas",
+        filename: "calibracoes-vencidas",
+        filters: "Vencimento anterior à data de referência",
+      },
     },
     {
       title: "Instrumentos reprovados",
       text: "Instrumentos que exigem ajuste e nova avaliação.",
       icon: Ban,
-      report: { ...inventoryReport(instruments.filter((i) => i.last_result === "Reprovado"), today), title: "Instrumentos reprovados", filename: "instrumentos-reprovados", filters: "Último resultado: Reprovado" },
+      report: {
+        ...inventoryReport(
+          instruments.filter((i) => i.last_result === "Reprovado"),
+          today,
+        ),
+        title: "Instrumentos reprovados",
+        filename: "instrumentos-reprovados",
+        filters: "Último resultado: Reprovado",
+      },
     },
     {
       title: "Planejamento futuro",
       text: "Próximas calibrações em ordem de vencimento.",
       icon: CalendarDays,
-      report: inventoryReport(instruments.filter((i) => i.next_calibration && i.next_calibration >= today).sort((a, b) => (a.next_calibration ?? "").localeCompare(b.next_calibration ?? "")), today, true, "Vencimento na data de referência ou posterior; ordenado por vencimento"),
+      report: inventoryReport(
+        instruments
+          .filter((i) => i.next_calibration && i.next_calibration >= today)
+          .sort((a, b) => (a.next_calibration ?? "").localeCompare(b.next_calibration ?? "")),
+        today,
+        true,
+        "Vencimento na data de referência ou posterior; ordenado por vencimento",
+      ),
     },
     {
       title: "Indicadores mensais",

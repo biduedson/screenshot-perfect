@@ -101,8 +101,8 @@ export function Manual() {
           Relatórios podem ser exportados em Excel (.xlsx) ou PDF (.pdf), com identificação,
           indicadores e tabelas detalhadas. A exportação do inventário e do planejamento respeita os
           filtros selecionados. Nos certificados, Exportar dados oferece os dois formatos e Exportar
-          PDF preserva o layout de impressão. Os registros permanecem no histórico individual por TAG. O manual pode ser salvo em
-          PDF usando o botão desta página.
+          PDF preserva o layout de impressão. Os registros permanecem no histórico individual por
+          TAG. O manual pode ser salvo em PDF usando o botão desta página.
         </p>
         <h2>8. Segurança e limitações</h2>
         <p>
