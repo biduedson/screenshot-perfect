@@ -1,0 +1,11 @@
+instrumetria.tech, www.instrumetria.tech {
+    @supabase_api path /auth/v1 /auth/v1/* /rest/v1 /rest/v1/*
+
+    handle @supabase_api {
+        reverse_proxy kong:8000
+    }
+
+    handle {
+        reverse_proxy app:3000
+    }
+}
