@@ -4,10 +4,9 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
-// Verifica as rotas sem executar loaders nem renderizar componentes: os loaders podem depender
-// de um servidor ou da rede, e o jsdom não carrega as folhas de estilo aguardadas pelo React.
-describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
+// Testa o reconhecimento da URL sem executar buscas do servidor nem montar a interface.
+describe("Rotas da aplicação", () => {
+  it("reconhece a rota inicial em vez de exibir a página de não encontrado", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const matches = router.matchRoutes("/");
