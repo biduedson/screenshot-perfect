@@ -13,13 +13,22 @@ services:
       POSTGRES_DB: postgres
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+      - ./init-scripts/01-init.sql:/docker-entrypoint-initdb.d/zz-01-init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U postgres -d postgres"]
+      test:
+        - CMD-SHELL
+        - >-
+          pg_isready -h 127.0.0.1 -p 5432 -U postgres -d postgres &&
+          psql -U postgres -d postgres -tAc
+          "SELECT to_regclass('public.profiles') IS NOT NULL
+          AND to_regclass('public.instruments') IS NOT NULL
+          AND to_regclass('public.calibrations') IS NOT NULL
+          AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'validate_calibration_before')"
+          | grep -qx t
       interval: 5s
       timeout: 5s
-      retries: 10
-      start_period: 10s
+      retries: 20
+      start_period: 30s
     networks:
       - internal_net
 
