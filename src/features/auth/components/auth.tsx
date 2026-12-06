@@ -18,7 +18,7 @@ export function AuthPage() {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
-  async function oauth(provider: "google" | "lovable") {
+  async function oauth() {
     setBusy(true);
     try {
       // Se estiver no Docker local, localhost ou no seu domínio próprio (Hostinger):
@@ -38,7 +38,7 @@ export function AuthPage() {
         if (error) throw error;
       } else {
         // Mantém o fluxo original do Lovable Cloud no Preview
-        const response = await lovable.auth.signInWithOAuth(provider, {
+        const response = await lovable.auth.signInWithOAuth("google", {
           redirect_uri: window.location.origin,
         });
         if (response.error) throw response.error;
@@ -96,7 +96,7 @@ export function AuthPage() {
       busy={busy}
       message={message}
       setMessage={setMessage}
-      onOAuth={(provider) => void oauth(provider)}
+      onOAuth={() => void oauth()}
       onSubmit={(event) => void submit(event)}
     />
   );

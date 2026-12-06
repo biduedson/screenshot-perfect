@@ -17,6 +17,7 @@ dist-ssr
 *.local
 .env
 ANALISE-TECNICA-PROJETO.local.md
+DEPLOY-HOSTINGER.local.md
 
 # Wrangler / Cloudflare
 .wrangler/

@@ -1,7 +1,6 @@
 import type { FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/shared/primitives";
 
@@ -35,7 +34,7 @@ export function AuthForm({
   busy: boolean;
   message: string;
   setMessage: (message: string) => void;
-  onOAuth: (provider: "google" | "lovable") => void;
+  onOAuth: () => void;
   onSubmit: (event: FormEvent) => void;
 }) {
   return (
@@ -71,19 +70,10 @@ export function AuthForm({
                 variant="outline"
                 className="provider-button google-signin"
                 disabled={busy}
-                onClick={() => onOAuth("google")}
+                onClick={onOAuth}
               >
                 <GoogleMark />
                 Continuar com Google
-              </Button>
-              <Button
-                variant="outline"
-                className="provider-button"
-                disabled={busy}
-                onClick={() => onOAuth("lovable")}
-              >
-                <LovableMark />
-                Continuar com Lovable
               </Button>
               <div className="auth-divider">ou use seu e-mail</div>
             </>
